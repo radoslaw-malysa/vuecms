@@ -82,4 +82,11 @@ export default {
     .then(response => response.json())
     .catch(() => badResponse());
   },
+  getRepertoire(id_content) {
+    return fetch(apiUrl + '/get/content-repertoire/' + id_content + '?t=' + new Date().getTime(), {
+      method: 'GET'
+    })
+    .then(response => response.json())
+    .catch(() => badResponse());
+  },
 }

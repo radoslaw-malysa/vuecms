@@ -645,6 +645,17 @@
 
               <v-row>
                 <v-col>
+                  <v-btn
+                    rounded
+                    depressed
+                    :color="has_tickets > 0 ? 'primary' : ''"
+                    @click="() => editTickets = true"
+                  >Sprzedaż biletów</v-btn>
+                </v-col>
+              </v-row>
+
+              <v-row>
+                <v-col>
                   <label>Język</label>
                   <v-select
                     name="id_lang"
@@ -746,6 +757,7 @@
       </v-card>
     </v-dialog>
     
+    <select-repertoire v-bind:id="id" v-bind:dialog="editTickets" v-on:close-edit="editTickets = false" v-on:tickets-on="() => has_tickets = 1" v-on:tickets-off="() => has_tickets = 0" />
   </v-container>
 </template>
 
@@ -758,6 +770,7 @@ import ContentTags from '../components/ContentTags.vue'
 import Gallery from '../components/ArticleGalleryx.vue';
 import ImageUploader from '../components/ImageUploader.vue'
 import LogDialog from '../components/LogDialog.vue'
+import SelectRepertoire from '../components/SelectRepertoire.vue'
 
 export default {
   name: 'Contents',
@@ -767,7 +780,8 @@ export default {
     ContentTags,
     Gallery,
     ImageUploader,
-    LogDialog
+    LogDialog,
+    SelectRepertoire
   },
   data: () => ({
     tableName: 'contents',
@@ -795,6 +809,7 @@ export default {
     view: '',
     gallery: [],
     tags: [],
+    has_tickets: null,
 
     // for new translated article
     id_source: 0,
@@ -818,7 +833,9 @@ export default {
     eventDateMenu: false,
     eventDateEndMenu: false,
     archivingDateMenu: false,
-    loading: false
+    loading: false,
+
+    editTickets: false
   }),
   computed: {
     ...mapGetters('config', ['config', 'contentsStates']),
@@ -1008,6 +1025,8 @@ export default {
             //gallery
             this.gallery = [...response.gallery];
 
+            this.has_tickets = response.has_tickets;
+
           } else {
             this.$refs.form.reset();
           }
@@ -1181,6 +1200,9 @@ export default {
       let url = editRoute.href;
       
       window.open(url, '_blank');
+    },
+    ticketsUpdated(ticketsCount) {
+
     }
   }
 }
