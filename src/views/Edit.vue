@@ -649,7 +649,7 @@
                     rounded
                     depressed
                     :color="has_tickets > 0 ? 'primary' : ''"
-                    @click="() => editTickets = true"
+                    @click="openTickets"
                   >Sprzedaż biletów</v-btn>
                 </v-col>
               </v-row>
@@ -1201,8 +1201,12 @@ export default {
       
       window.open(url, '_blank');
     },
-    ticketsUpdated(ticketsCount) {
-
+    openTickets() {
+      if (this.id == 0) {
+        this.$store.commit('snack/open', {text: 'Zapisz artykuł przed wstawieniem biletów.', color: 'error'});
+      } else {
+        this.editTickets = true
+      }
     }
   }
 }
