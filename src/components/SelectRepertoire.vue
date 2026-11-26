@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialog" persistent max-width="500px">
+  <v-dialog v-model="dialog" scrollable persistent max-width="500px">
     <v-card>
       <v-card-title class="justify-space-between">
         <span class="headline">Pokaż bilety</span>
@@ -7,6 +7,7 @@
           <v-icon>close</v-icon>
         </v-btn>
       </v-card-title>
+      <v-divider></v-divider>
       <v-card-text class="pb-0">
         <v-form
           ref="form"
@@ -29,6 +30,7 @@
           </v-list>
         </v-form>
       </v-card-text>
+      <v-divider></v-divider>
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn x-large color="secondary" text @click="$emit('close-edit')">Anuluj</v-btn>
