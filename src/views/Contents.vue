@@ -24,6 +24,18 @@
               class="mx-4"
               vertical
             ></v-divider>
+            <v-text-field
+              v-model="id"
+              label="ID"
+              solo
+              flat
+              hide-details
+              clearable
+            ></v-text-field>
+            <v-divider
+              class="mx-4"
+              vertical
+            ></v-divider>
             <v-autocomplete
               v-model="filters.id_tag"
               item-text="title"
@@ -139,12 +151,15 @@
         <template v-slot:item.image_url="{ item }">
           <img v-if="item.image_url" :src="imageServer + item.image_url" loading="lazy" class="thu" />
         </template>
+        <template v-slot:item.id="{ item }">
+          {{ item.id }}
+        </template>
         <template v-slot:item.title="{ item }">
           {{ item.title }}
           <v-chip v-if="item.ord == 3" class="mx-1 primary" small >Przypięty</v-chip>
         </template>
-        <template v-slot:item.event_date="{ item }">
-          {{ item.event_date }}<br />{{ item.event_date_end }}
+        <template v-slot:item.id_article="{ item }">
+          <v-chip v-if="item.id_article" small >{{ item.id_article }}</v-chip>
         </template>
         <template v-slot:item.state="{ item }">
           <v-chip v-if="item.state == 1 && item.archiving_date && item.archive <= 0" color="red" text-color="white" small >Archiwum</v-chip>
@@ -220,7 +235,8 @@
         id_user: '',
         id_tag: null,
         affiliate_url: '',
-        id_lang: 1
+        id_lang: 1,
+        id: ''
       },
       
       //title ajax find
@@ -232,11 +248,15 @@
       tagItems: [],
       searchTag: null,
 
+      id: '',
+      idTimeout: null,
+
       //table
       headers: [
         { text: 'Obrazek',  align: 'start', sortable: false, value: 'image_url' },
+        { text: 'ID', align: 'start', sortable: true, value: 'id' },
         { text: 'Tytuł', align: 'start', sortable: true, value: 'title' },
-        { text: 'Data wydarz.', align: 'start', sortable: true, value: 'event_date', width: '120'  },
+        { text: 'Repertuar', align: 'center', sortable: true, value: 'id_article', width: '120'  },
         { text: 'Archiwizacja', align: 'start', sortable: true, value: 'archiving_date', width: '120'  },
         { text: 'Aktualizacja', align: 'start', sortable: true, value: 'update_time' },
         { text: 'Status', align: 'start', value: 'state' },
@@ -295,7 +315,15 @@
         }
         this.qTimeout = setTimeout(() => {
           this.filters.q = newVal
-        }, 550);
+        }, 500);
+      },
+      id(newVal) {
+        if (this.idTimeout) {
+          clearTimeout(this.idTimeout);
+        }
+        this.idTimeout = setTimeout(() => {
+          this.filters.id = newVal
+        }, 500);
       },
       searchTag (val) {
         val && val !== this.filters.id_tag && this.findTag(val)
@@ -420,5 +448,21 @@
   }
   tr:hover .move {
     opacity: 1;
+  }
+  .badg {
+    display: inline-block;
+    min-width: 16px;
+    padding: 2px 4px;
+    border-radius: 16px;
+    background-color: rgba(255,255,255,0.4);
+    /*color: #fff;*/
+    line-height: 1;
+    text-align: center;
+  }
+  .ch-r {
+    padding-right: 4px;
+  }
+  .ch-r .v-chip__content {
+    gap: 6px;
   }
 </style>
