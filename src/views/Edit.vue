@@ -435,6 +435,22 @@
           </div>
         </div>
 
+        <div class="d-flex mb-10 mt-6">
+          <div class="ed-aside relative">
+          </div>
+          <div class="ed-content flex-grow-1">
+            <v-btn
+              depressed
+              :color="has_tickets > 0 ? 'primary' : ''"
+              @click="openTickets"
+              class="w-100"
+            >
+              <v-icon left>table_rows</v-icon>
+              Wstaw tabelę z biletami
+            </v-btn>
+          </div>
+        </div>
+
         <div class="d-flex" style="margin-bottom: 250px;">
           <div class="ed-aside"></div>
           <div class="ed-content flex-grow-1">
@@ -648,9 +664,9 @@
                   <v-btn
                     rounded
                     depressed
-                    :color="has_tickets > 0 ? 'primary' : ''"
-                    @click="openTickets"
-                  >Sprzedaż biletów</v-btn>
+                    :color="true > 0 ? 'primary' : ''"
+                    @click="openRepertoire"
+                  >Dodaj repertuar</v-btn>
                 </v-col>
               </v-row>
 
@@ -758,6 +774,7 @@
     </v-dialog>
     
     <select-repertoire v-bind:id="id" v-bind:dialog="editTickets" v-on:close-edit="editTickets = false" v-on:tickets-on="() => has_tickets = 1" v-on:tickets-off="() => has_tickets = 0" />
+    <article-repertoire v-bind:id="id" v-bind:dialog="editRepertoire" v-on:close-edit="editRepertoire = false" v-on:tickets-on="() => has_tickets = 1" v-on:tickets-off="() => has_tickets = 0" />
   </v-container>
 </template>
 
@@ -771,6 +788,7 @@ import Gallery from '../components/ArticleGalleryx.vue';
 import ImageUploader from '../components/ImageUploader.vue'
 import LogDialog from '../components/LogDialog.vue'
 import SelectRepertoire from '../components/SelectRepertoire.vue'
+import ArticleRepertoire from '../components/ArticleRepertoire.vue'
 
 export default {
   name: 'Contents',
@@ -781,7 +799,8 @@ export default {
     Gallery,
     ImageUploader,
     LogDialog,
-    SelectRepertoire
+    SelectRepertoire,
+    ArticleRepertoire
   },
   data: () => ({
     tableName: 'contents',
@@ -835,7 +854,8 @@ export default {
     archivingDateMenu: false,
     loading: false,
 
-    editTickets: false
+    editTickets: false,
+    editRepertoire: false
   }),
   computed: {
     ...mapGetters('config', ['config', 'contentsStates']),
@@ -1206,6 +1226,13 @@ export default {
         this.$store.commit('snack/open', {text: 'Zapisz artykuł przed wstawieniem biletów.', color: 'error'});
       } else {
         this.editTickets = true
+      }
+    },
+    openRepertoire() {
+      if (this.id == 0) {
+        this.$store.commit('snack/open', {text: 'Zapisz artykuł przed wstawieniem repertuaru.', color: 'error'});
+      } else {
+        this.editRepertoire = true
       }
     }
   }

@@ -163,6 +163,7 @@
         </template>
         <template v-slot:item.state="{ item }">
           <v-chip v-if="item.state == 1 && item.archiving_date && item.archive <= 0" color="red" text-color="white" small >Archiwum</v-chip>
+          <v-chip v-else-if="item.state == 2" small>{{ contentsStates[item.state].title }}</v-chip>
           <span v-else>{{ (item.state) ? contentsStates[item.state].title : '' }}</span>
         </template>
         <template v-slot:item.actions="{ item }">

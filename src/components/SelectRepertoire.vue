@@ -2,7 +2,7 @@
   <v-dialog v-model="dialog" scrollable persistent max-width="500px">
     <v-card>
       <v-card-title class="justify-space-between">
-        <span class="headline">Pokaż bilety</span>
+        <span class="headline">Wybierz bilety z repertuaru</span>
         <v-btn text icon @click="$emit('close-edit')">
           <v-icon>close</v-icon>
         </v-btn>
@@ -43,7 +43,6 @@
 <script>
 import { mapGetters } from 'vuex'
 import cms from '../api/cms'
-import slugify from '../api/slugify'
 
 export default {
   props: ['id', 'dialog'],
@@ -70,7 +69,7 @@ export default {
   methods: {
     loadItem() {
       this.loading = true;
-      cms.getRepertoire(this.id)
+      cms.getContentRepertoire(this.id)
       .then(response => {
         if (response.items) {
           this.items = response.items;
