@@ -666,7 +666,7 @@
                     depressed
                     :color="true > 0 ? 'primary' : ''"
                     @click="openRepertoire"
-                  >Dodaj repertuar</v-btn>
+                  >Dodaj do repertuaru</v-btn>
                 </v-col>
               </v-row>
 

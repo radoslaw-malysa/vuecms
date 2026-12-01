@@ -2,13 +2,13 @@
   <v-dialog v-model="dialog" scrollable persistent max-width="500px">
     <v-card>
       <v-card-title class="justify-space-between">
-        <span class="headline">Dodaj repertuar</span>
+        <span class="headline">Dodaj do repertuaru</span>
         <v-btn text icon @click="$emit('close-edit')">
           <v-icon>close</v-icon>
         </v-btn>
       </v-card-title>
       <v-divider></v-divider>
-      <v-card-text class="py-2">
+      <v-card-text class="py-4">
         
         <v-form ref="form" v-model="isFormValid">
           <v-alert
@@ -38,7 +38,15 @@
             dense
             align="start"
           >
-            <v-col cols="12" sm="1"></v-col>
+            <v-col cols="12" sm="1">
+              <v-btn
+                icon
+                small
+                @click="sortChronologically"
+              >
+                <v-icon small>swap_vert</v-icon>
+              </v-btn>
+            </v-col>
             <v-col cols="12" sm="5">Data wydarzenia</v-col>
             <v-col cols="12" sm="4">Godzina</v-col>
             <v-col cols="12" sm="auto"></v-col>
@@ -46,7 +54,7 @@
 
           <v-row
             v-for="(item, index) in items"
-            :key="item._uid"
+            :key="item._uid + item.id"
             dense
             align="start"
             class="mb-1"
@@ -63,7 +71,7 @@
 
             <v-col cols="12" sm="5">
               <v-text-field
-                :ref="'dateInput_' + item._uid"
+                :ref="'dateInput_' + item._uid + item.id"
                 v-model="item.event_date"
                 type="date"
                 prepend-inner-icon="mdi-calendar"
@@ -71,7 +79,7 @@
                 dense
                 hide-details="auto"
                 :min="minDate || undefined"
-                :disabled="disabled"
+                :disabled="disabled || item.event_id > 0"
                 :readonly="readonly"
                 :rules="dateRules"
                 :error-messages="getDuplicateErrors(item)"
@@ -87,7 +95,7 @@
                 outlined
                 dense
                 hide-details="auto"
-                :disabled="disabled"
+                :disabled="disabled || item.event_id > 0"
                 :readonly="readonly"
                 :rules="timeRules"
                 :error-messages="getDuplicateErrors(item)"
@@ -114,7 +122,7 @@
                     <v-icon small>content_copy</v-icon>
                   </v-btn>
                 </template>
-                <span>Wstaw</span>
+                <span>Wstaw po</span>
               </v-tooltip>
 
               <v-tooltip top>
@@ -126,6 +134,7 @@
                     v-bind="attrs"
                     v-on="on"
                     @click="removeBroadcast(index)"
+                    :disabled="item.event_id > 0"
                   >
                     <v-icon small>delete_outline</v-icon>
                   </v-btn>
@@ -178,7 +187,7 @@ export default {
     },
   },
   data: () => ({
-    tableName: 'content-repertoire',
+    tableName: 'repertoire',
     valid: true,
     loading: false,
 
@@ -234,7 +243,10 @@ export default {
       cms.getRepertoire(this.id)
       .then(response => {
         if (response.items) {
-          this.items = response.items;
+          this.items = response.items.map(item => ({
+            ...item,
+            _uid: 0
+          }));
         } else {
           this.items = []
         }
@@ -276,15 +288,17 @@ export default {
         return [];
       }
       const key = `${item.event_date}|${item.event_time}`;
-      return this.slotCounts[key] > 1 ? ['Duplicate date and time'] : [];
+      return this.slotCounts[key] > 1 ? ['Powtórzone data i czas'] : [];
     },
 
     addBroadcast(initial = {}) {
       const uid = nextUid();
       this.items.push({
         _uid: uid,
+        id: '',
         event_date: initial.event_date || '',
         event_time: initial.event_time || '',
+        event_id: 0
       });
       this.emitChange();
 
@@ -302,8 +316,10 @@ export default {
       const uid = nextUid();
       this.items.splice(index + 1, 0, {
         _uid: uid,
+        id: '',
         event_date: source.event_date,
         event_time: '', //source.event_time
+        event_id: 0
       });
       this.emitChange();
 
