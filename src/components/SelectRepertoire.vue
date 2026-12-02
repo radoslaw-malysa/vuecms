@@ -1,8 +1,8 @@
 <template>
-  <v-dialog v-model="dialog" scrollable persistent max-width="500px">
+  <v-dialog v-model="dialog" scrollable persistent max-width="640px">
     <v-card>
       <v-card-title class="justify-space-between">
-        <span class="headline">Wybierz bilety z repertuaru</span>
+        <span class="headline">Pokaż wydarzenia z terminarza</span>
         <v-btn text icon @click="$emit('close-edit')">
           <v-icon>close</v-icon>
         </v-btn>
@@ -17,7 +17,6 @@
             <v-list-item
               v-for="item in items"
               :key="item.movie_id"
-              
               @click="()=>{}"
             >
               <v-checkbox
@@ -84,9 +83,9 @@ export default {
       .then(response => {
         if (response.success == 1) {
           if (response.has_tickets > 0) {
-            this.$emit('tickets-on');
+            this.$emit('tickets-on', response.has_tickets);
           } else {
-            this.$emit('tickets-off');
+            this.$emit('tickets-on', 0);
           }
           this.$emit('close-edit');
         } else {

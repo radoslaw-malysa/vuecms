@@ -1,8 +1,8 @@
 <template>
-  <v-dialog v-model="dialog" scrollable persistent max-width="500px">
+  <v-dialog v-model="dialog" scrollable persistent max-width="600px">
     <v-card>
       <v-card-title class="justify-space-between">
-        <span class="headline">Dodaj do repertuaru</span>
+        <span class="headline">Wstaw artykuł do terminarza</span>
         <v-btn text icon @click="$emit('close-edit')">
           <v-icon>close</v-icon>
         </v-btn>
@@ -19,7 +19,7 @@
             class="mb-0"
           >
             <div class="d-flex align-center justify-space-between flex-wrap">
-              <span>Brak powiązanego repertuaru</span>
+              <span>Terminarz jest pusty</span>
               <v-btn
                 v-if="!disabled && !readonly"
                 depressed
@@ -28,7 +28,7 @@
                 color="primary"
                 @click="addBroadcast()"
               >
-                Dodaj repertuar
+                Dodaj termin
               </v-btn>
             </div>
           </v-alert>
@@ -47,8 +47,9 @@
                 <v-icon small>swap_vert</v-icon>
               </v-btn>
             </v-col>
-            <v-col cols="12" sm="5">Data wydarzenia</v-col>
+            <v-col cols="12" sm="4">Data wydarzenia</v-col>
             <v-col cols="12" sm="4">Godzina</v-col>
+            <v-col cols="12" sm="1">Bilety</v-col>
             <v-col cols="12" sm="auto"></v-col>
           </v-row>
 
@@ -69,12 +70,11 @@
               </span>
             </v-col>
 
-            <v-col cols="12" sm="5">
+            <v-col cols="12" sm="4">
               <v-text-field
                 :ref="'dateInput_' + item._uid + item.id"
                 v-model="item.event_date"
                 type="date"
-                prepend-inner-icon="mdi-calendar"
                 outlined
                 dense
                 hide-details="auto"
@@ -91,7 +91,6 @@
               <v-text-field
                 v-model="item.event_time"
                 type="time"
-                prepend-inner-icon="mdi-clock-outline"
                 outlined
                 dense
                 hide-details="auto"
@@ -101,6 +100,10 @@
                 :error-messages="getDuplicateErrors(item)"
                 @input="emitChange"
               />
+            </v-col>
+
+            <v-col cols="12" sm="1" class="d-flex align-center justify-center items-center pt-sm-3">
+              {{ (item.event_id) ? 'TAK' : 'NIE' }}
             </v-col>
 
             <v-col
@@ -122,7 +125,7 @@
                     <v-icon small>content_copy</v-icon>
                   </v-btn>
                 </template>
-                <span>Wstaw po</span>
+                <span>Wstaw</span>
               </v-tooltip>
 
               <v-tooltip top>
@@ -257,10 +260,10 @@ export default {
       cms.update(this.tableName, this.id, this.items)
       .then(response => {
         if (response.success == 1) {
-          if (response.has_tickets > 0) {
-            this.$emit('tickets-on');
+          if (response.has_schedule > 0) {
+            this.$emit('schedule-on', response.has_schedule);
           } else {
-            this.$emit('tickets-off');
+            this.$emit('schedule-on', 0);
           }
           this.$emit('close-edit');
         } else {

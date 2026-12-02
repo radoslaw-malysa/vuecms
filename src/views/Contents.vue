@@ -159,7 +159,7 @@
           <v-chip v-if="item.ord == 3" class="mx-1 primary" small >Przypięty</v-chip>
         </template>
         <template v-slot:item.id_article="{ item }">
-          <v-chip v-if="item.id_article" small >{{ item.id_article }}</v-chip>
+          <v-chip v-if="item.id_article" small ><v-icon small left>event</v-icon>{{ item.id_article }}</v-chip>
         </template>
         <template v-slot:item.state="{ item }">
           <v-chip v-if="item.state == 1 && item.archiving_date && item.archive <= 0" color="red" text-color="white" small >Archiwum</v-chip>
@@ -257,7 +257,7 @@
         { text: 'Obrazek',  align: 'start', sortable: false, value: 'image_url' },
         { text: 'ID', align: 'start', sortable: true, value: 'id' },
         { text: 'Tytuł', align: 'start', sortable: true, value: 'title' },
-        { text: 'Repertuar', align: 'center', sortable: true, value: 'id_article', width: '120'  },
+        { text: 'Terminarz', align: 'center', sortable: true, value: 'id_article', width: '120'  },
         { text: 'Archiwizacja', align: 'start', sortable: true, value: 'archiving_date', width: '120'  },
         { text: 'Aktualizacja', align: 'start', sortable: true, value: 'update_time' },
         { text: 'Status', align: 'start', value: 'state' },

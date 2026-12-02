@@ -446,7 +446,7 @@
               class="w-100"
             >
               <v-icon left>table_rows</v-icon>
-              Wstaw tabelę z biletami
+              Wstaw tabelę z terminarzem ({{ parseInt(has_tickets) }})
             </v-btn>
           </div>
         </div>
@@ -664,9 +664,12 @@
                   <v-btn
                     rounded
                     depressed
-                    :color="true > 0 ? 'primary' : ''"
+                    :color="has_schedule ? 'primary' : ''"
                     @click="openRepertoire"
-                  >Dodaj do repertuaru</v-btn>
+                  >
+                    <v-icon left>event</v-icon>
+                    {{(has_schedule) ? ('Terminarz (' + has_schedule + ')') : 'Dodaj do terminarza'}}
+                  </v-btn>
                 </v-col>
               </v-row>
 
@@ -693,7 +696,7 @@
                   <v-btn
                     rounded
                     depressed
-                    color="primary"
+                    color="(id_translated) ? 'primary' : ''"
                     v-if="id > 0 && !id_source"
                     @click="addTranslation(2)"
                   >Przetłumacz EN</v-btn>
@@ -773,8 +776,8 @@
       </v-card>
     </v-dialog>
     
-    <select-repertoire v-bind:id="id" v-bind:dialog="editTickets" v-on:close-edit="editTickets = false" v-on:tickets-on="() => has_tickets = 1" v-on:tickets-off="() => has_tickets = 0" />
-    <article-repertoire v-bind:id="id" v-bind:dialog="editRepertoire" v-on:close-edit="editRepertoire = false" v-on:tickets-on="() => has_tickets = 1" v-on:tickets-off="() => has_tickets = 0" />
+    <select-repertoire v-bind:id="id" v-bind:dialog="editTickets" v-on:close-edit="editTickets = false" v-on:tickets-on="setHasTickets" />
+    <article-repertoire v-bind:id="id" v-bind:dialog="editRepertoire" v-on:close-edit="editRepertoire = false" v-on:schedule-on="setHasSchedule" />
   </v-container>
 </template>
 
@@ -829,6 +832,7 @@ export default {
     gallery: [],
     tags: [],
     has_tickets: null,
+    has_schedule: null,
 
     // for new translated article
     id_source: 0,
@@ -1046,6 +1050,7 @@ export default {
             this.gallery = [...response.gallery];
 
             this.has_tickets = response.has_tickets;
+            this.has_schedule = response.has_schedule;
 
           } else {
             this.$refs.form.reset();
@@ -1234,6 +1239,12 @@ export default {
       } else {
         this.editRepertoire = true
       }
+    },
+    setHasTickets(val) {
+      this.has_tickets = (val) ? val : 0;
+    },
+    setHasSchedule(val) {
+      this.has_schedule = (val) ? val : 0;
     }
   }
 }
