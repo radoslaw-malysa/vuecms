@@ -18,6 +18,11 @@
         <div class="d-flex mb-6">
           <div class="ed-aside"></div>
           <div class="ed-content flex-grow-1 d-flex">
+            <v-select
+              :items="['']"
+              label="Solo field"
+              solo
+            ></v-select>
             <v-card  outlined class="w-100 rounded-xl">
               <div class="d-flex align-center">
                 <div>
