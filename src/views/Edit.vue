@@ -18,6 +18,26 @@
         <div class="d-flex mb-6">
           <div class="ed-aside"></div>
           <div class="ed-content flex-grow-1 d-flex">
+            <v-card  outlined class="w-100 rounded-xl">
+              <div class="d-flex align-center">
+                <div>
+                  <v-icon>event</v-icon>
+                  <span>Terminarz</span>
+                </div>
+                <v-chip class="ma-2">Wystawa</v-chip>
+                <v-chip class="ma-2">Film</v-chip>
+                <v-chip class="ma-2">Wydarzenie filmowe</v-chip>
+                <v-chip class="ma-2">Warsztaty</v-chip>
+                <v-chip class="ma-2">Inne wydarzenie</v-chip>
+              </div>
+            </v-card>
+            
+          </div>
+        </div>
+
+        <div class="d-flex mb-6">
+          <div class="ed-aside"></div>
+          <div class="ed-content flex-grow-1 d-flex">
             <div>
               <label>Data wydarzenia</label>
               <v-menu
