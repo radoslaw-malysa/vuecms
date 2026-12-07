@@ -18,29 +18,11 @@
         <div class="d-flex mb-6">
           <div class="ed-aside"></div>
           <div class="ed-content flex-grow-1 d-flex">
-            <v-select
-              :items="['']"
-              label="Solo field"
-              solo
-            ></v-select>
-            <v-card  outlined class="w-100 rounded-xl">
-              <div class="d-flex align-center">
-                <div>
-                  <v-icon>event</v-icon>
-                  <span>Terminarz</span>
-                </div>
-                <v-chip class="ma-2">Wystawa</v-chip>
-                <v-chip class="ma-2">Film</v-chip>
-                <v-chip class="ma-2">Wydarzenie filmowe</v-chip>
-                <v-chip class="ma-2">Warsztaty</v-chip>
-                <v-chip class="ma-2">Inne wydarzenie</v-chip>
-              </div>
-            </v-card>
-            
+            <event-type :event_type="event_type" v-on:update-event-type="updateEventTypeHandler" />
           </div>
         </div>
 
-        <div class="d-flex mb-6">
+        <!--<div class="d-flex mb-6">
           <div class="ed-aside"></div>
           <div class="ed-content flex-grow-1 d-flex">
             <div>
@@ -129,7 +111,7 @@
               </v-menu>
             </div>
           </div>
-        </div>
+        </div>-->
         
         <div class="d-flex">
           <div class="ed-aside">
@@ -817,6 +799,7 @@ import ImageUploader from '../components/ImageUploader.vue'
 import LogDialog from '../components/LogDialog.vue'
 import SelectRepertoire from '../components/SelectRepertoire.vue'
 import ArticleRepertoire from '../components/ArticleRepertoire.vue'
+import EventType from '../components/EventType.vue'
 
 export default {
   name: 'Contents',
@@ -828,7 +811,8 @@ export default {
     ImageUploader,
     LogDialog,
     SelectRepertoire,
-    ArticleRepertoire
+    ArticleRepertoire,
+    EventType
   },
   data: () => ({
     tableName: 'contents',
@@ -884,7 +868,9 @@ export default {
     loading: false,
 
     editTickets: false,
-    editRepertoire: false
+    editRepertoire: false,
+
+    event_type: 0
   }),
   computed: {
     ...mapGetters('config', ['config', 'contentsStates']),
@@ -1270,6 +1256,10 @@ export default {
     },
     setHasSchedule(val) {
       this.has_schedule = (val) ? val : 0;
+    },
+    updateEventTypeHandler(val) {
+      console.log(val)
+      this.event_type = (val) ? val : 0;
     }
   }
 }
