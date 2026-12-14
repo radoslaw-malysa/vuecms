@@ -1,7 +1,6 @@
 <template>
   <v-container fluid class="d-flex justify-center pt-0 pb-0 relative">
     <v-btn
-      
       large
       fab
       icon            
@@ -18,9 +17,56 @@
         <div class="d-flex mb-6">
           <div class="ed-aside"></div>
           <div class="ed-content flex-grow-1 d-flex">
-            <event-type :event_type="event_type" v-on:update-event-type="updateEventTypeHandler" />
+            <v-card outlined class="w-100 rounded-lg">
+              <v-card-text>
+                <v-container>
+                <article-category :id_category="id_category" v-on:update-category="updateCategoryHandler" />
+
+                <v-row>
+                  <div>
+                    <label class="lbl">Data wydarzenia</label>
+                    <v-text-field
+                      v-model="event_date"
+                      type="date"
+                      outlined
+                      dense
+                      hide-details="auto"
+                      @input="updateArchivingDate(event_date)"
+                    />
+                  </div>
+                  <div class="px-1">
+                    <label class="lbl">Godzina</label>
+                      <v-text-field 
+                        placeholder="Godzina" 
+                        type="time" 
+                        outlined 
+                        
+                        dense
+                        hide-details=""
+                        v-model="event_time"
+                        name="event_time"
+                      ></v-text-field>
+                  </div>
+                  <div class="px-4">&nbsp;</div>
+                  <div>
+                    <label class="lbl">Zakończenie wydarzenia</label>
+                    <v-text-field
+                      v-model="event_date_end"
+                      type="date"
+                      outlined
+                      dense
+                      hide-details="auto"
+                      @input="updateArchivingDateEnd(event_date_end)"
+                    />
+                  </div>
+                </v-row>
+                </v-container>
+              </v-card-text>
+            </v-card>
+
           </div>
         </div>
+
 
         <!--<div class="d-flex mb-6">
           <div class="ed-aside"></div>
@@ -451,6 +497,7 @@
               :color="has_tickets > 0 ? 'primary' : ''"
               @click="openTickets"
               class="w-100"
+              x-large
             >
               <v-icon left>table_rows</v-icon>
               Wstaw tabelę z terminarzem ({{ parseInt(has_tickets) }})
@@ -799,7 +846,7 @@ import ImageUploader from '../components/ImageUploader.vue'
 import LogDialog from '../components/LogDialog.vue'
 import SelectRepertoire from '../components/SelectRepertoire.vue'
 import ArticleRepertoire from '../components/ArticleRepertoire.vue'
-import EventType from '../components/EventType.vue'
+import ArticleCategory from '../components/ArticleCategory.vue'
 
 export default {
   name: 'Contents',
@@ -812,7 +859,7 @@ export default {
     LogDialog,
     SelectRepertoire,
     ArticleRepertoire,
-    EventType
+    ArticleCategory
   },
   data: () => ({
     tableName: 'contents',
@@ -1257,9 +1304,9 @@ export default {
     setHasSchedule(val) {
       this.has_schedule = (val) ? val : 0;
     },
-    updateEventTypeHandler(val) {
+    updateCategoryHandler(val) {
       console.log(val)
-      this.event_type = (val) ? val : 0;
+      this.id_category = (val) ? val : 0;
     }
   }
 }
@@ -1325,6 +1372,14 @@ export default {
   }
   .uppercase {
     text-transform: uppercase;
+  }
+  .lbl {
+    display: block;
+    padding-left: 8px;
+    padding-bottom: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
   }
   
   @media (min-width: 1264px) {
