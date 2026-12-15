@@ -21,7 +21,9 @@
               <article-category :id_category="id_category" v-on:update-category="updateCategoryHandler" />
               <v-row>
                 <div>
-                  <label v-if="id_category == 1" class="lbl">Wernisaż/otwarcie</label><label v-else class="lbl">Data wydarzenia</label>
+                  <label v-if="id_category == 1" class="lbl">Wernisaż/otwarcie</label>
+                  <label v-else-if="id_category == 4" class="lbl">Data publikacji</label>
+                  <label v-else class="lbl">Data wydarzenia</label>
                   <v-text-field
                     v-model="event_date"
                     name="event_date"
@@ -32,7 +34,7 @@
                     @input="updateArchivingDate(event_date)"
                   />
                 </div>
-                <div class="px-1">
+                <div v-if="id_category != 4" class="px-1">
                   <label v-if="id_category == 1" class="lbl">Wernisaż godz.</label><label v-else class="lbl">Godzina</label>
                     <v-text-field 
                       placeholder="Godzina" 
@@ -45,7 +47,7 @@
                     ></v-text-field>
                 </div>
                 <div class="px-8">&nbsp;</div>
-                <div v-if="id_category != 2">
+                <div v-if="id_category != 2 && id_category != 4">
                   <label v-if="id_category == 1" class="lbl">Wystawa czynna do</label><label v-else class="lbl">Zakończenie wydarzenia</label>
                   <v-text-field
                     v-model="event_date_end"

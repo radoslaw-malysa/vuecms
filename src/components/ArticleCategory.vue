@@ -14,18 +14,6 @@
     >
       {{ item.title }}
     </v-chip>
-    <v-tooltip bottom>
-      <template v-slot:activator="{ on, attrs }">
-        <v-icon
-          v-bind="attrs"
-          v-on="on"
-          small
-        >
-          question_mark
-        </v-icon>
-      </template>
-      <span>Wypełniona kategoria wydarzenia z datą/godziną <br />poprawi eksport wydarzeń dla agentów AI, <br />kalendarzy, agregatorów wydarzeń itp.</span>
-    </v-tooltip>
   </v-row>
 </template>
 
@@ -36,10 +24,11 @@
     },
     data: () => ({
       categories: [
-        { id: 0, title: 'Inne wydarzenie' },
+        { id: 0, title: 'Wydarzenie' },
         { id: 1, title: 'Wystawa' },
         { id: 2, title: 'Warsztaty' },
-        { id: 3, title: 'Wydarzenie filmowe' }
+        { id: 3, title: 'Wydarzenie filmowe' },
+        { id: 4, title: 'Wydawnictwo' }
       ]
     }),
     methods: {
