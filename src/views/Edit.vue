@@ -14,150 +14,53 @@
       <input type="hidden" name="id_source" v-model="id_source" />
       <div class="ed d-inline-block py-10">
 
-        <div class="d-flex mb-6">
+        <div class="d-flex mb-12">
           <div class="ed-aside"></div>
           <div class="ed-content flex-grow-1 d-flex">
-            <v-card outlined class="w-100 rounded-lg">
-              <v-card-text>
-                <v-container>
-                <article-category :id_category="id_category" v-on:update-category="updateCategoryHandler" />
-
-                <v-row>
-                  <div>
-                    <label class="lbl">Data wydarzenia</label>
-                    <v-text-field
-                      v-model="event_date"
-                      type="date"
-                      outlined
-                      dense
-                      hide-details="auto"
-                      @input="updateArchivingDate(event_date)"
-                    />
-                  </div>
-                  <div class="px-1">
-                    <label class="lbl">Godzina</label>
-                      <v-text-field 
-                        placeholder="Godzina" 
-                        type="time" 
-                        outlined 
-                        
-                        dense
-                        hide-details=""
-                        v-model="event_time"
-                        name="event_time"
-                      ></v-text-field>
-                  </div>
-                  <div class="px-4">&nbsp;</div>
-                  <div>
-                    <label class="lbl">Zakończenie wydarzenia</label>
-                    <v-text-field
-                      v-model="event_date_end"
-                      type="date"
-                      outlined
-                      dense
-                      hide-details="auto"
-                      @input="updateArchivingDateEnd(event_date_end)"
-                    />
-                  </div>
-                </v-row>
-                </v-container>
-              </v-card-text>
-            </v-card>
-
-          </div>
-        </div>
-
-
-        <!--<div class="d-flex mb-6">
-          <div class="ed-aside"></div>
-          <div class="ed-content flex-grow-1 d-flex">
-            <div>
-              <label>Data wydarzenia</label>
-              <v-menu
-                ref="eventDateMenu"
-                v-model="eventDateMenu"
-                :close-on-content-click="false"
-                :return-value.sync="event_date"
-                transition="scale-transition"
-                offset-y
-                min-width="auto"
-              >
-                <template v-slot:activator="{ on, attrs }">
+            <v-container>
+              <article-category :id_category="id_category" v-on:update-category="updateCategoryHandler" />
+              <v-row>
+                <div>
+                  <label v-if="id_category == 1" class="lbl">Wernisaż/otwarcie</label><label v-else class="lbl">Data wydarzenia</label>
                   <v-text-field
                     v-model="event_date"
                     name="event_date"
-                    readonly
-                    outlined 
-                    rounded
+                    type="date"
+                    outlined
                     dense
-                    hide-details
-                    v-bind="attrs"
-                    v-on="on"
-                    clearable
-                    clear-icon="cancel"
-                  ></v-text-field>
-                </template>
-                <v-date-picker
-                  v-model="event_date"
-                  locale="pl"
-                  :first-day-of-week="1"
-                  no-title
-                  scrollable
-                  @input="eventDateMenu = false; $refs.eventDateMenu.save(event_date); updateArchivingDate(event_date)"
-                >
-                </v-date-picker>
-              </v-menu>
-            </div>
-            <div class="px-1">
-               <label>Godzina</label>
-                <v-text-field placeholder="Godzina" type="time" 
-                  outlined 
-                  rounded
-                  dense
-                  hide-details=""
-                  v-model="event_time"
-                  name="event_time"
-                ></v-text-field>
-            </div>
-            <div class="px-1 flex-grow-1">&nbsp;</div>
-            <div>
-              <label>Zakończenie wydarzenia</label>
-              <v-menu
-                ref="eventDateEndMenu"
-                v-model="eventDateEndMenu"
-                :close-on-content-click="false"
-                :return-value.sync="event_date_end"
-                transition="scale-transition"
-                offset-y
-                min-width="auto"
-              >
-                <template v-slot:activator="{ on, attrs }">
+                    hide-details="auto"
+                    @input="updateArchivingDate(event_date)"
+                  />
+                </div>
+                <div class="px-1">
+                  <label v-if="id_category == 1" class="lbl">Wernisaż godz.</label><label v-else class="lbl">Godzina</label>
+                    <v-text-field 
+                      placeholder="Godzina" 
+                      type="time" 
+                      outlined 
+                      dense
+                      hide-details=""
+                      v-model="event_time"
+                      name="event_time"
+                    ></v-text-field>
+                </div>
+                <div class="px-8">&nbsp;</div>
+                <div v-if="id_category != 2">
+                  <label v-if="id_category == 1" class="lbl">Wystawa czynna do</label><label v-else class="lbl">Zakończenie wydarzenia</label>
                   <v-text-field
                     v-model="event_date_end"
                     name="event_date_end"
-                    rounded
+                    type="date"
                     outlined
-                    hide-details
-                    v-bind="attrs"
-                    v-on="on"
                     dense
-                    clearable
-                    clear-icon="cancel"
-                  ></v-text-field>
-                </template>
-                <v-date-picker
-                  v-model="event_date_end"
-                  locale="pl"
-                  :first-day-of-week="1"
-                  no-title
-                  scrollable
-                  @input="eventDateEndMenu = false; $refs.eventDateEndMenu.save(event_date_end); updateArchivingDateEnd(event_date_end)"
-                >
-                </v-date-picker>
-              </v-menu>
-            </div>
+                    hide-details="auto"
+                    @input="updateArchivingDateEnd(event_date_end)"
+                  />
+                </div>
+              </v-row>
+            </v-container>
           </div>
-        </div>-->
+        </div>
         
         <div class="d-flex">
           <div class="ed-aside">
@@ -542,7 +445,6 @@
                 placeholder="Status"
                 solox
                 outlined
-                rounded
                 dense
                 hide-details
               ></v-select>
@@ -564,44 +466,20 @@
                   cols="6"
                 >
                   <label>Data aktualizacji</label>
-                  <v-menu
-                    ref="dateMenu"
-                    v-model="dateMenu"
-                    :close-on-content-click="false"
-                    :return-value.sync="update_time_d"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        v-model="update_time_d"
-                        name="update_time_d"
-                        readonly
-                        rounded
-                        outlined
-                        hide-details
-                        v-bind="attrs"
-                        v-on="on"
-                        dense
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
+                    <v-text-field
+                      type="date"
                       v-model="update_time_d"
-                      locale="pl"
-                      :first-day-of-week="1"
-                      no-title
-                      scrollable
-                      @input="dateMenu = false; $refs.dateMenu.save(update_time_d)"
-                    >
-                    </v-date-picker>
-                  </v-menu>
+                      name="update_time_d"
+                      outlined
+                      hide-details
+                      dense
+                    ></v-text-field>
                 </v-col>
                 <v-col cols="4">
                   <label>Godzina</label>
-                  <v-text-field placeholder="Godzina" type="text" 
+                  <v-text-field placeholder="Godzina" 
+                    type="time" 
                     outlined 
-                    rounded
                     dense
                     hide-details=""
                     v-model="update_time_h"
@@ -630,40 +508,15 @@
                   cols="7"
                 >
                   <label>Data archiwizacji</label>
-                  <v-menu
-                    ref="archivingDateMenu"
-                    v-model="archivingDateMenu"
-                    :close-on-content-click="false"
-                    :return-value.sync="archiving_date"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        v-model="archiving_date"
-                        name="archiving_date"
-                        readonly
-                        outlined 
-                        rounded
-                        dense
-                        hide-details
-                        v-bind="attrs"
-                        v-on="on"
-                        clearable
-                        clear-icon="cancel"
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
+                    <v-text-field
+                      type="date"
                       v-model="archiving_date"
-                      locale="pl"
-                      :first-day-of-week="1"
-                      no-title
-                      scrollable
-                      @input="archivingDateMenu = false; $refs.archivingDateMenu.save(archiving_date)"
-                    >
-                    </v-date-picker>
-                  </v-menu>
+                      name="archiving_date"
+                      outlined 
+                      dense
+                      hide-details
+                      clear-icon="cancel"
+                    ></v-text-field>
                 </v-col>
                 <v-col
                   cols="5"
@@ -737,7 +590,6 @@
                     item-value="id"
                     v-model="id_lang"
                     outlined
-                    rounded
                     dense
                     hide-details
                     class="uppercase"
@@ -1032,13 +884,15 @@ export default {
           return true
         }
       }
-
       return false
     },
     articleLink() {
       if (!this.id) { return ''; }
       const lang = this.langs.find(item => item.id === this.id_lang);
       return lang ? window.location.origin + '/' + lang.title + '/' + this.slug + '/' + this.id : ''
+    },
+    categoryConfig() {
+      return false
     }
   },
   watch: {
@@ -1305,7 +1159,6 @@ export default {
       this.has_schedule = (val) ? val : 0;
     },
     updateCategoryHandler(val) {
-      console.log(val)
       this.id_category = (val) ? val : 0;
     }
   }
